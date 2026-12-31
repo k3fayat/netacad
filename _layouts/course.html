@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<div class="course-hero">
+  <div class="eyebrow">COURSE{% if page.course_code %} · {{ page.course_code }}{% endif %}</div>
+  <h1>{{ page.course_title | default: page.title }}</h1>
+  {% if page.course_subtitle %}<p>{{ page.course_subtitle }}</p>{% endif %}
+  {% if page.course_status %}<span class="status">{{ page.course_status }}</span>{% endif %}
+</div>
+{{ content }}
+{% assign lessons = site.pages | where: "course", page.course | where: "layout", "lesson" | sort: "lesson_number" %}
+<section class="lesson-list">
+  <h2>درس‌های این دوره</h2>
+  {% if lessons.size > 0 %}
+  {% for lesson in lessons %}
+  <a class="lesson-item" href="{{ lesson.url | relative_url }}">
+    <span class="lesson-no">{{ lesson.lesson_number | prepend: "0" | slice: -2, 2 }}</span>
+    <span class="lesson-name">{{ lesson.title }}</span>
+    <span class="lesson-arrow">←</span>
+  </a>
+  {% endfor %}
+  {% else %}
+  <p class="muted">هنوز درسی برای این دوره ثبت نشده است.</p>
+  {% endif %}
+</section>
