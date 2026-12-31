@@ -1,0 +1,21 @@
+title: "Cisco NetAcad Notes"
+description: "یادداشت‌ها و آموزش‌های دوره‌های Cisco Networking Academy"
+url: "https://k3fayat.github.io"
+baseurl: "/netacad"
+lang: "fa"
+timezone: "Asia/Tehran"
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+exclude:
+  - NETACAD_AI_GUIDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: lesson
+      lang: fa
